@@ -1,153 +1,186 @@
 # Antigravity Chat History — Neo_Translator
 
-> Auto-exported for multi-PC continuity. Last message: 2026-12-31T16:38:14Z
+> Auto-exported for multi-PC continuity. Last message: 2026-12-31T18:04:15Z
 
-## Conversation: Language Translator
-- **ID:** `45c8d492-7792-4f5b-8343-676a2efdf134`
-- **Last Message:** 2026-12-31T16:38:14Z
+## Conversation: Translator
+- **ID:** `4c334f2b-fffd-4f42-ab9d-265625701f45`
+- **Last Message:** 2026-12-31T18:04:15Z
 
-### User (2026-12-31 14:38:27)
-Language Translator
+### User (2026-12-31 17:44:41)
+Translator
 
-### Antigravity (2026-12-31 14:39:13)
-I have reviewed [HANDOFF.md](file:///f:/kaam/Project/Neo_Translator/HANDOFF.md), [latest_chat.md](file:///f:/kaam/Project/Neo_Translator/.chat-history/latest_chat.md), and the current repository state in `f:\kaam\Project\Neo_Translator` (**Neo Translator**, formerly `Language`).
+### Antigravity (2026-12-31 17:44:45)
+मैंने [HANDOFF.md](file:///f:/Kaam/Project/Neo_Translator/HANDOFF.md) और [latest_chat.md](file:///f:/Kaam/Project/Neo_Translator/.chat-history/latest_chat.md) पढ़ लिए हैं। **`Neo Translator`** (`F:\Kaam\Project\Neo_Translator`) की मौजूदा स्थिति:
 
-### Current Project State
-- **Primary Focus (per [HANDOFF.md](file:///f:/kaam/Project/Neo_Translator/HANDOFF.md)):** Finalize all features in the **PC Desktop App (`FastAPI + Web UI`)** before porting updates to [mobile_app/](file:///f:/kaam/Project/Neo_Translator/mobile_app).
-- **Implemented Features:**
-  - English **Login / Register** screen with separated validated fields (Username, Email, Primary + 2 Alternate Mobiles) and **2-step Base/Target Language setup** (`0` pre-installed languages; all 14 languages on demand).
-  - **Hold-to-Talk (`[H]`)**, **Continuous Listen (`[L]`)**, **Voice Speed (`0.25x`–`2.0x`)**, and **Offline Phrasebook**.
-  - **5–8 MP Camera OCR**, **Photo History**, **Travel Tools (`World Clock`, `Currency Converter`, `Unit Conversion`)**, and **Registration/License module** (`/static/keygen-core.js`).
-- **Local Uncommitted Changes on This Machine:**
-  - Modified: [README.md](file:///f:/kaam/Project/Neo_Translator/README.md), [language_manager.py](file:///f:/kaam/Project/Neo_Translator/app/language_manager.py), [tts.py](file:///f:/kaam/Project/Neo_Translator/app/tts.py), [start_app.bat](file:///f:/kaam/Project/Neo_Translator/start_app.bat), [app.js](file:///f:/kaam/Project/Neo_Translator/static/app.js), [index.html](file:///f:/kaam/Project/Neo_Translator/static/index.html)
-  - Untracked: [stop_app.bat](file:///f:/kaam/Project/Neo_Translator/stop_app.bat), [launch_background.py](file:///f:/kaam/Project/Neo_Translator/scripts/launch_background.py), [stop_background.py](file:///f:/kaam/Project/Neo_Translator/scripts/stop_background.py)
-- **Live Server Status:** A server process (`PID 9364`) is currently listening on `127.0.0.1:8000` (started at `19:45:01`, before the `19:56–19:59` launcher/cleanup edits), and `models/piper/.zero_preinstall_done` has not run yet.
+- **फ़ोकस:** अभी सभी बदलाव केवल **PC Desktop App** (`app/` + `static/`) में होंगे (`mobile_app/` में अभी कोई बदलाव नहीं)।
+- **तैयार फ़ीचर्स:**
+  - English **Login / Register** और **2-Step Language Setup** (`0` प्री-इंस्टॉल भाषाएँ; सभी 14 भाषाएँ ज़रूरत पर डाउनलोड होती हैं)
+  - **Hold-to-Talk (`[H]`)**, **Continuous Listen (`[L]`)**, **Voice Speed**, और **Offline Phrasebook**
+  - **5–8 MP Camera OCR** (`Tesseract` + `pytesseract`), **Photo History**, और **Travel Tools** (World Clock, Currency Converter, Unit Conversion)
+  - साइलेंट बैकग्राउंड लॉन्चर ([start_app.bat](file:///f:/Kaam/Project/Neo_Translator/start_app.bat) / [stop_app.bat](file:///f:/Kaam/Project/Neo_Translator/stop_app.bat)) और CLI क्लीनअप
+- **Git / Environment स्थिति:**
+  - लोकल `main` ब्रांच पर अभी केवल [HANDOFF.md](file:///f:/Kaam/Project/Neo_Translator/HANDOFF.md) में अनकमिटेड बदलाव है।
+  - `HANDOFF.md` के अनुसार GitHub पर `Solinfi21/Neo_Translator` (और पुराना `Language`) रिपॉज़िटरी मौजूद नहीं है — फ्रेश सेटअप किया जा सकता है।
 
-What would you like to do next with **Neo Translator**? (For example: restart/test the app with the latest background-launcher changes, verify Login → 2-Step Language Setup, add or modify a PC feature, run tests, or commit/sync changes.)
+बताइए, अब आगे क्या करना है?
+1. **GitHub फ्रेश सिंक:** पुराना `.git` रीसेट करके साफ़ `Solinfi21/Neo_Translator` रिपॉज़िटरी बनाना और कोड + `HANDOFF.md` + `.chat-history/` पुश करना
+2. **PC ऐप चलाना / टेस्ट करना:** बैकग्राउंड सर्वर चालू करना या किसी टेस्ट/मॉड्यूल (जैसे `.venv` रैपर या OCR भाषा पैक) की जाँच करना
+3. **नया फ़ीचर या बदलाव:** PC ऐप (`app/` / `static/`) में कोई नया फ़ीचर या सुधार (जैसे `Registration_Module` इंटीग्रेशन या कोई अन्य काम) जोड़ना
 
-### User (2026-12-31 14:40:22)
-पहले HANDOFF.md और मेरी पिछली चैट का ट्रांसक्रिप्ट पढ़ लें, और वहीं से आगे काम करें:
-C:\Users\Admin\.gemini\antigravity\brain\80623768-3404-4b72-9dd4-904f7b4a0834\.system_generated\logs\transcript.jsonl
+### User (2026-12-31 17:45:12)
+@HANDOFF.md पढ़कर यहीं से आगे बढ़ो — पुराना .git साफ करके नया GitHub रिपो Solinfi21/Neo_Translator सेटअप कर दो।
 
-### Antigravity (2026-12-31 14:47:26)
-`.venv` wrappers और JavaScript/Python सिंटैक्स जाँच पूरी करके अभी पूरा टेस्ट सूट (`test_auth.py`, `test_ocr.py`, `test_history.py`, `test_tools.py`, `test_offline_pipeline.py`, `test_server_smoke.py`) चलाया जा रहा है। टेस्ट पूरे होते ही परिणाम साझा करूँगा और आगे बैकग्राउंड सर्वर व हैंडऑफ़ अपडेट करूँगा।
+### Antigravity (2026-12-31 17:46:24)
+पुराना `.git` हटाकर साफ़ लोकल Git रिपॉज़िटरी तैयार कर दी गई है:
 
-### Antigravity (2026-12-31 14:49:50)
-मैंने [HANDOFF.md](file:///f:/kaam/Project/Neo_Translator/HANDOFF.md) और पिछली चैट का पूरा ट्रांसक्रिप्ट (`80623768-3404-4b72-9dd4-904f7b4a0834`) पढ़ लिया है। पिछले सेशन में फ़ोल्डर नाम बदलने के कारण जो कमांड और लाइव टेस्टिंग बाकी रह गई थी, वे सभी काम अब **सफलतापूर्वक पूरे और सत्यापित** कर दिए गए हैं:
+### पूरा हुआ
+1. **पुराना `.git` साफ और रीसेट:**
+   - `F:\Kaam\Project\Neo_Translator\.git` हटाकर `git init -b main` चलाया गया।
+   - रिपो-लोकल कॉन्फ़िग सेट है:
+     - `user.name`: `Solinfi21` (`solinfi21@gmail.com`)
+     - `origin`: `https://Solinfi21@github.com/Solinfi21/Neo_Translator.git`
+2. **क्लीन इनिशियल कमिट (`33b4b28`):**
+   - सभी **96 साफ़ फ़ाइलें** कमिट हो गईं (कोड, `HANDOFF.md`, `.chat-history/latest_chat.md`, टेस्ट्स)।
+   - `.gitignore` के कारण कोई भी सीक्रेट या बड़ा आर्टिफ़ैक्ट (`models/`, `.venv/`, `logs/`, `data/accounts.json`, `data/session.json`, `data/ocr_history_thumbs/`) कमिट नहीं हुआ।
 
----
+### अभी बाकी (एक छोटा स्टेप)
+- इस PC पर **`gh` (GitHub CLI)** इंस्टॉल नहीं है, और `git ls-remote` से पुष्टि हुई कि GitHub पर `Solinfi21/Neo_Translator` अभी मौजूद नहीं है (`Repository not found`).
+- कृपया अपने ब्राउज़र में **https://github.com/new** पर जाकर `Solinfi21` अकाउंट के अंदर **`Neo_Translator`** नाम से एक **खाली (empty)** रिपॉज़िटरी बनाएँ (**README / `.gitignore` / License ऐड न करें**)।
 
-### 1. प्री-इंस्टॉल भाषा सफ़ाई और शून्य डिफ़ॉल्ट भाषाएँ (Zero Pre-Installed)
-- पुराना फ़ोरग्राउंड सर्वर (`PID 9364`) [stop_background.py](file:///f:/kaam/Project/Neo_Translator/scripts/stop_background.py) से बंद करके [language_manager.py](file:///f:/kaam/Project/Neo_Translator/app/language_manager.py) की `_purge_preinstalled_once()` चला दी गई है।
-- `models/piper/` से पहले से रखी सभी भाषाएँ (`hi`, `en`, `mr`, `gu`, `kn`) हट चुकी हैं (अब केवल `.zero_preinstall_done` और `models/enabled_packs.json` में `[]` है)।
-- [app.js](file:///f:/kaam/Project/Neo_Translator/static/app.js) में `initAuthFlow()` और `loginForm` के बीच का स्टार्टअप रेस-कंडीशन भी ठीक कर दिया गया है ताकि `fetchStatus()` पूरा होने के बाद ही यूज़र की `base_lang` / `target_lang` लागू हों।
+रिपॉज़िटरी बनते ही मुझे बता दीजिए (या आप सीधे नीचे वाली कमांड चला दें) — मैं तुरंत पुश करके [HANDOFF.md](file:///f:/Kaam/Project/Neo_Translator/HANDOFF.md) अपडेट कर दूँगा:
+```powershell
+git push -u origin main
+```
 
----
+### User (2026-12-31 17:50:06)
+ho gay kya
 
-### 2. साइलेंट बैकग्राउंड सर्वर (`start_app.bat` / `stop_app.bat`)
-- [start_app.bat](file:///f:/kaam/Project/Neo_Translator/start_app.bat) और [launch_background.py](file:///f:/kaam/Project/Neo_Translator/scripts/launch_background.py) को चलाकर लाइव सत्यापित कर लिया गया है — अब कोई काला कंसोल विंडो नहीं खुलता और बैकएंड बैकग्राउंड में चलता है (बंद करने के लिए [stop_app.bat](file:///f:/kaam/Project/Neo_Translator/stop_app.bat) मौजूद है)।
-- लाइव सर्वर जाँच (`http://127.0.0.1:8000`):
-  - `READY=True`
-  - `/api/status` → `languages: {}` (0 प्री-इंस्टॉल भाषाएँ)
-  - `/api/auth/me` → यूज़र `admin` अभी `setup_step: 1` (`needs_language_setup: True`) पर है, यानी ब्राउज़र खोलते ही सीधे **Step 1 of 2 (Default Language)** चुनने की स्क्रीन दिखेगी।
-- [.gitignore](file:///f:/kaam/Project/Neo_Translator/.gitignore) में `logs/` जोड़ दिया गया है ताकि `logs/server.log` Git में ट्रैक न हो।
+### Antigravity (2026-12-31 17:50:21)
+हाँ, **बिल्कुल हो गया!** ✅
 
----
+- **`Solinfi21/Neo_Translator`** लाइव और सिंक्ड है (`https://github.com/Solinfi21/Neo_Translator.git`)।
+- `main` ब्रांच सीधे `origin/main` को ट्रैक कर रही है।
+- मैंने [HANDOFF.md](file:///f:/Kaam/Project/Neo_Translator/HANDOFF.md) को भी अपडेट करके कमिट और पुश कर दिया है:
+  - `33b4b28` — `Initial clean commit: Neo Translator` (96 साफ़ फ़ाइलें, बिना किसी सीक्रेट या बड़े आर्टिफ़ैक्ट के)
+  - `776256d` — `docs: update HANDOFF.md after fresh GitHub repo push`
+- `git status`: पूरी तरह साफ़ (`## main...origin/main`)।
 
-### 3. `Neo_Translator` नाम बदलाव और `.venv` रैपर रिपेयर
-- सभी सोर्स फ़ाइलों और रिपॉज़िटरी कॉन्फ़िग की जाँच पूरी हो गई है (`git remote` पहले से `https://Solinfi21@github.com/Solinfi21/Neo_Translator.git` पर है, `Git_Share/projects.json` में भी `Neo_Translator` दर्ज है, और सोर्स कोड में कोई पुराना `Project\Language` पाथ बाकी नहीं है)।
-- `.venv\Scripts\` के सभी **35 `.exe` रैपर** (जिनमें `pip.exe` और `uvicorn.exe` भी शामिल हैं) जिनमें पुराना `Language` पाथ था, उन्हें रिपेयर कर दिया गया है (`pip 26.0.1` और `uvicorn 0.58.0` सत्यापित)।
+> दूसरे PC पर काम करने के लिए वहाँ पर नए `https://github.com/Solinfi21/Neo_Translator.git` से फ्रेश क्लोन या सिंक कर लें।
 
----
+बताइए, अब **PC Desktop App** (`app/` + `static/`) में आगे क्या काम करना है?
 
-### 4. टेस्ट सूट और हैंडऑफ़ अपडेट
-- शून्य प्री-इंस्टॉल भाषाओं और `Neo Translator` ब्रांडिंग के अनुरूप [test_offline_pipeline.py](file:///f:/kaam/Project/Neo_Translator/tests/test_offline_pipeline.py) और [test_server_smoke.py](file:///f:/kaam/Project/Neo_Translator/tests/test_server_smoke.py) को अपडेट करके सभी टेस्ट चलाए गए:
-  - `node --check static/app.js` और Python `py_compile` — **PASS**
-  - [test_auth.py](file:///f:/kaam/Project/Neo_Translator/tests/test_auth.py), [test_ocr.py](file:///f:/kaam/Project/Neo_Translator/tests/test_ocr.py) *(इस लैपटॉप पर Tesseract बाइनरी न होने से `OCR available=False`, बाकी प्री-प्रोसेसिंग पास)*, [test_history.py](file:///f:/kaam/Project/Neo_Translator/tests/test_history.py), [test_tools.py](file:///f:/kaam/Project/Neo_Translator/tests/test_tools.py) — **PASS**
-  - [test_offline_pipeline.py](file:///f:/kaam/Project/Neo_Translator/tests/test_offline_pipeline.py) — **PASS** *(NLLB-200 `HI→EN 993ms` / `EN→HI 764ms`, `0` प्री-इंस्टॉल चेक व अनइंस्टॉल गार्ड पास; 0 पैक मोड के कारण HI/EN TTS-ASR राउंडट्रिप स्किप)*
-  - [test_server_smoke.py](file:///f:/kaam/Project/Neo_Translator/tests/test_server_smoke.py) — **PASS** *(14 भाषा कैटलॉग, Auth/OCR/Tools, Phrasebook, Voice Speed, `pa` पैक install/uninstall, `/api/speak` 400 अनइंस्टॉल गार्ड, और `/ws/listen` WebSocket पास)*
-- [HANDOFF.md](file:///f:/kaam/Project/Neo_Translator/HANDOFF.md) को आज के सभी नए अपडेट्स के साथ अपडेट कर दिया गया है।
+### User (2026-12-31 17:50:38)
+gh kaise install karun
 
----
+### Antigravity (2026-12-31 17:50:41)
+आपके इस PC पर **`choco` (Chocolatey)** पहले से इंस्टॉल है (`winget` नहीं है), इसलिए **`gh` (GitHub CLI)** इंस्टॉल करने का सबसे आसान तरीका:
 
-अब बैकग्राउंड ऐप `http://127.0.0.1:8000` पर चालू है — बताइए, आप **Step 1 / Step 2 भाषा सेटअप (जैसे अपनी पहली भाषा + दूसरी भाषा इंस्टॉल करके)** टेस्ट करेंगे, या **PC ऐप में कोई नया फ़ीचर / बदलाव** जोड़ना है (या पहले इन बदलावों को GitHub पर कमिट/पुश करना है)?
+### 1. PowerShell (Run as Administrator) में चलाएँ:
+```powershell
+choco install gh -y
+```
 
-### Antigravity (2026-12-31 14:53:34)
-समस्या का कारण मिल गया है: पिछले स्टेप में जब मैंने टर्मिनल से `start_app.bat` चलाया था, तो टर्मिनल कमांड खत्म होते ही बैकग्राउंड सर्वर (`uvicorn`) भी बंद हो गया था, इसलिए ब्राउज़र में **"Install & Continue"** दबाने पर लोकल सर्वर तक कनेक्शन नहीं पहुँच पाया।
+### 2. नया PowerShell खोलकर चेक करें:
+```powershell
+gh --version
+```
 
-मैंने डाउनलोड एरर हैंडलिंग ([language_manager.py](file:///f:/kaam/Project/Neo_Translator/app/language_manager.py)), लॉन्चर फ्लैग ([launch_background.py](file:///f:/kaam/Project/Neo_Translator/scripts/launch_background.py)) और क्लियर एरर मैसेज ([app.js](file:///f:/kaam/Project/Neo_Translator/static/app.js)) अपडेट कर दिए हैं। अभी सर्वर स्मोक टेस्ट चल रहा है — इसके तुरंत बाद मैं लाइव बैकग्राउंड सर्वर को स्थायी रूप से चालू कर दूँगा।
+### 3. GitHub अकाउंट लॉगिन करें:
+```powershell
+gh auth login
+```
+इसमें चुनें:
+- **GitHub.com**
+- **HTTPS**
+- **Yes** (Git credentials के लिए)
+- **Login with a web browser** (ब्राउज़र में कोड डालकर कन्फ़र्म करें)
 
-### Antigravity (2026-12-31 14:54:18)
-टेस्ट सूट (`test_offline_pipeline.py` और `test_server_smoke.py`) पास हो गया है और अब स्थायी बैकग्राउंड सर्वर चालू हो रहा है (~15 सेकंड में AI मॉडल्स लोड होते ही मैं लाइव स्थिति सत्यापित कर दूँगा)।
+### वैकल्पिक तरीका (अगर Admin PowerShell न खोलना हो):
+- सीधे https://cli.github.com/ से Windows `.msi` डाउनलोड करके इंस्टॉल कर लें।
 
-### Antigravity (2026-12-31 14:55:00)
-**समस्या ठीक कर दी गई है** और सर्वर अब लाइव (`READY=True`) चल रहा है:
+अगर चाहें तो मैं अभी आपके लिए `choco install gh -y` चलाकर जाँच भी कर सकता हूँ।
 
-### एरर क्यों आया था?
-- जब मैंने पिछले टर्न में टर्मिनल से `start_app.bat` चलाया था, तो टर्मिनल कमांड खत्म होते ही उसके अंदर बना बैकग्राउंड सर्वर भी बंद हो गया था।
-- ब्राउज़र में पेज खुला रह गया था, लेकिन जब आपने **Hindi → Install & Continue** दबाया तब सर्वर बंद था, इसलिए `"Installation failed. Check your connection and try again."` दिखा।
+### User (2026-12-31 17:53:26)
+ab check karon gh ki koi command chalakar
 
----
+### Antigravity (2026-12-31 17:53:32)
+बिल्कुल सही से सेटअप और लॉगिन हो गया है! ✅
 
-### क्या ठीक किया गया और सत्यापित हुआ
-1. **नेटवर्क व एरर हैंडलिंग ([language_manager.py](file:///f:/kaam/Project/Neo_Translator/app/language_manager.py), [app.js](file:///f:/kaam/Project/Neo_Translator/static/app.js)):**
-   - डाउनलोड में `URLError`, `HTTPException`, `TimeoutError`, या `OSError` आने पर साफ़ JSON एरर दिखेगा, और लोकल सर्वर बंद होने पर ब्राउज़र साफ़ बताएगा: *"Cannot reach local Neo Translator server. Please run start_app.bat and try again."*
-2. **लॉन्चर व टेस्ट सत्यापन ([launch_background.py](file:///f:/kaam/Project/Neo_Translator/scripts/launch_background.py), [test_offline_pipeline.py](file:///f:/kaam/Project/Neo_Translator/tests/test_offline_pipeline.py), [test_server_smoke.py](file:///f:/kaam/Project/Neo_Translator/tests/test_server_smoke.py)):**
-   - दोनों टेस्ट सूट दोबारा चलाकर **PASS** सत्यापित किए गए (`0` प्री-इंस्टॉल भाषाएँ सक्रिय; HI/EN TTS राउंडट्रिप 0-पैक मोड के कारण स्किप)।
-3. **स्थायी बैकग्राउंड सर्वर चालू:**
-   - डेमन सर्वर `http://127.0.0.1:8000` पर चालू व सत्यापित है (`READY=True`, `LANGS=[]`, `CATALOG=14`, `USER=admin`, `STEP=1`)। *(यह सेशन चलते रहने तक बैकग्राउंड में चलता रहेगा; बाद में अलग से चलाने के लिए सीधे Windows Explorer से [start_app.bat](file:///f:/kaam/Project/Neo_Translator/start_app.bat) पर डबल-क्लिक करें।)*
+- **वर्शन:** `gh version 2.108.0`
+- **अकाउंट लॉगिन:** `Solinfi21` (`github.com`, `HTTPS`, `keyring`)
+- **स्केोप्स:** `gist`, `read:org`, `repo`, `workflow`
+- **`gh repo view Solinfi21/Neo_Translator`:** रिपॉज़िटरी सफलतापूर्वक खुल रही है और `README.md` साफ़ दिख रहा है।
 
----
+अब बताइए, **`Neo Translator`** PC ऐप (`app/` + `static/`) में आगे क्या काम शुरू करें?
 
-अब बस अपने ब्राउज़र (`http://127.0.0.1:8000`) को **Refresh (`F5`)** करें, **Step 1** में अपनी पहली भाषा (जैसे **Hindi**) चुनकर **Install & Continue** दबाएँ, और फिर **Step 2** में दूसरी भाषा चुनें!
+### User (2026-12-31 17:55:03)
+ab please ek kaam kar do pure app main check karo ki kahin "Language" naam ke foldar se koi connection to baki nahi rah gaya hain yadi hain to usko delete kar dijiye
 
-### Antigravity (2026-12-31 15:21:32)
-आपकी स्क्रीनशॉट के अनुसार इस लैपटॉप पर अभी Tesseract OCR बाइनरी या RapidOCR इंजन इंस्टॉल नहीं है (केवल Python पैकेज मौजूद हैं)। मैं अभी सिस्टम पर उपलब्ध इंस्टॉल विकल्प (`winget` / `choco` / Tesseract) जाँच रहा हूँ ताकि कैमरा OCR चालू किया जा सके।
+### Antigravity (2026-12-31 17:55:41)
+पूरे ऐप (`F:\Kaam\Project\Neo_Translator`) और `.venv` की पूरी जाँच कर ली गई है।
 
-### Antigravity (2026-12-31 15:24:29)
-Chocolatey प्रॉम्प्ट को कन्फ़र्म कर दिया गया है; मैं इसके इंस्टॉल परिणाम का इंतज़ार कर रहा हूँ (यदि एडमिन परमिशन की बाधा आई, तो यूज़र-फोल्डर Tesseract या RapidOCR विकल्प तुरंत सेटअप कर दूँगा)।
+### क्या मिला और क्या ठीक किया गया
+1. **ऐप सोर्स कोड (`app/`, `static/`, `mobile_app/`, `scripts/`, `tests/`, `data/`, `.bat`, `.git/config`):**
+   - **0 कनेक्शन बाकी** — सभी सोर्स फ़ाइलें और Git रिमोट (`Solinfi21/Neo_Translator`) पहले से साफ़ हैं।
+   - *(केवल [HANDOFF.md](file:///f:/Kaam/Project/Neo_Translator/HANDOFF.md) और [latest_chat.md](file:///f:/Kaam/Project/Neo_Translator/.chat-history/latest_chat.md) में इतिहास के तौर पर पुराने नाम का ज़िक्र था, कोई लाइव पाथ कनेक्शन नहीं।)*
+2. **`.venv` के अंदर पुराने `Language` पाथ मिले — सभी 39 ठीक कर दिए गए ✅:**
+   - `.venv\pyvenv.cfg` (1 जगह)
+   - `.venv\Scripts\activate` (2 जगह)
+   - `.venv\Scripts\activate.bat` (1 जगह)
+   - **36 `.exe` रैपर** (`pip.exe`, `pip3.exe`, `uvicorn.exe`, `fastapi.exe`, `transformers.exe`, `pytesseract.exe`, आदि)
+   - **सत्यापन:**
+     - `pip.exe --version` → `pip 26.3.1 from F:\Kaam\Project\Neo_Translator\.venv\Lib\site-packages\pip`
+     - `uvicorn.exe --version` → `Running uvicorn 0.58.0 with CPython 3.12.10 on Windows`
+     - दोबारा स्कैन: **`REMAINING_VENV_HITS=0`**
 
-### Antigravity (2026-12-31 15:26:06)
-Tesseract `5.5.6` रिलीज़ मिल गई है; पैकेज जाँच पूरी होते ही मैं बिना एडमिन परमिशन के इंस्टॉलेशन की प्रक्रिया चलाऊँगा।
+### ध्यान दें (एक अलग पुराना फ़ोल्डर बाहर मौजूद है)
+- डिस्क पर पुराना फ़ोल्डर **`F:\Kaam\Project\Language`** अभी भी मौजूद है (यह आपके पुराने बैकअप जैसा दिखता है, `31-12-2026 11:42` का)।
+- हमारे `Neo_Translator` ऐप का अब उससे **कोई कनेक्शन नहीं** है। मैंने इसे अपनी तरफ़ से डिलीट नहीं किया — अगर आप कहें तो मैं `F:\Kaam\Project\Language` को डिलीट कर दूँ (या आप ख़ुद हटा सकते हैं)।
 
-### Antigravity (2026-12-31 15:27:22)
-बिना एडमिन परमिशन के Tesseract `5.5.6` को आपके यूज़र फ़ोल्डर (`%LOCALAPPDATA%\Programs\Tesseract-OCR`) में डाउनलोड और एक्सट्रैक्ट किया जा रहा है। पूरा होते ही भाषा पैक (`hin`, `eng` आदि) जोड़कर कैमरा OCR लाइव चालू कर दूँगा।
+### User (2026-12-31 17:59:37)
+F:\Kaam\Project\Language ise delete kar dijiye
 
-### Antigravity (2026-12-31 16:34:43)
-Tesseract `5.5.6` सफलतापूर्वक इंस्टॉल हो गया है। अभी सभी 14 भाषाओं (`hin`, `eng`, `mar`, `guj`, `tam`, `tel`, `ben`, `urd`, `kan`, `ori`, `mal`, `pan`, `asm`, `spa`) के ऑफलाइन OCR डेटा पैक्स डाउनलोड हो रहे हैं — पूरा होते ही मैं कैमरा OCR टेस्ट कर के बैकग्राउंड सर्वर रीस्टार्ट कर दूँगा।
+### Antigravity (2026-12-31 17:59:40)
+पुराना फ़ोल्डर **`F:\Kaam\Project\Language`** पूरी तरह डिलीट कर दिया गया है (`EXISTS=False`)। ✅
 
-### Antigravity (2026-12-31 16:35:09)
-एक भाषा पैक का डाउनलोड बीच में नेटवर्क रीसेट से रुक गया था — अब बाकी बचे हुए पैक्स को क्रमिक और रीट्राई मोड से डाउनलोड किया जा रहा है। पूरा होते ही मैं कैमरा OCR टेस्ट कर के बैकग्राउंड सर्वर रीस्टार्ट कर दूँगा।
+- आपका मुख्य प्रोजेक्ट **`F:\Kaam\Project\Neo_Translator`** पूरी तरह सुरक्षित है (`EXISTS=True`) और अब उसमें पुराने `Language` फ़ोल्डर का कोई कनेक्शन नहीं बचा है।
 
-### Antigravity (2026-12-31 16:35:53)
-Tesseract OCR टेस्ट पास हो गया है और [HANDOFF.md](file:///f:/kaam/Project/Neo_Translator/HANDOFF.md) अपडेट कर दिया गया है। अभी बैकग्राउंड सर्वर को नए OCR इंजन के साथ रीस्टार्ट किया गया है (~15 सेकंड में लाइव जाँच पूरी करके बताता हूँ)।
+बताइए, अब **`Neo Translator`** PC ऐप (`app/` + `static/`) में आगे क्या करना है?
 
-### User (2026-12-31 16:37:04)
-पहले HANDOFF.md और मेरी पिछली चैट का ट्रांसक्रिप्ट पढ़ लें, और वहीं से आगे काम करें:
-C:\Users\Admin\.gemini\antigravity\brain\80623768-3404-4b72-9dd4-904f7b4a0834\.system_generated\logs\transcript.jsonl
+### User (2026-12-31 18:02:11)
+is conversation ki sari baten hamare is conversation main le sakte hain kya jisse purane wale ko pura delete kar du???
 
-### Antigravity (2026-12-31 16:37:19)
-[HANDOFF.md](file:///f:/kaam/Project/Neo_Translator/HANDOFF.md) और पिछली चैट का पूरा संदर्भ मेरे पास लोड है। अभी नया बैकग्राउंड सर्वर (`Tesseract v5.5.6` और सभी 14 OCR भाषा पैक्स के साथ) पोर्ट `8000` पर चालू किया गया है — ~15 सेकंड में लाइव स्टेटस जाँचकर पूरी स्थिति बताता हूँ।
+### Antigravity (2026-12-31 18:02:47)
+जी हाँ, मैंने आपकी पुरानी चैट **`हिंदी में प्रोजेक्ट चर्चा`** (`4a0db59b-b91b-4e71-bf11-d4b4013ae9b3`) की **सभी 54 बातें (संदेश और जवाब)** पूरी तरह इस बातचीत में ले ली हैं और स्थायी रूप से सेव भी कर दी हैं:
 
-### Antigravity (2026-12-31 16:37:47)
-AI मॉडल्स (`Whisper`, `NLLB-200`, और `hi`/`en` वॉइस पैक्स) अभी RAM में लोड हो रहे हैं — ~15 सेकंड में लाइव स्टेटस जाँचकर बताता हूँ।
+- **आर्काइव फ़ाइल:** [hindi_project_discussion_4a0db59b.md](file:///f:/Kaam/Project/Neo_Translator/.chat-history/hindi_project_discussion_4a0db59b.md)
 
-### Antigravity (2026-12-31 16:38:14)
-[HANDOFF.md](file:///f:/kaam/Project/Neo_Translator/HANDOFF.md) और पिछली चैट के ट्रांसक्रिप्ट के अनुसार सभी मुख्य काम पूरे कर दिए गए हैं, और **ऑफलाइन कैमरा OCR (Tesseract v5.5.6)** भी इस लैपटॉप पर सेटअप व लाइव सत्यापित हो गया है:
+### उस चैट का पूरा सारांश (अब मेरे पास सुरक्षित है)
+- **डिवाइस रिसर्च:** *DEVIANT AI Language Translator* के हार्डवेयर/सॉफ्टवेयर फ़ीचर्स की तुलना।
+- **रिज़र्व (Deferred) फ़ीचर्स:** 4G SIM स्लॉट, बिल्ट-इन eSIM, लाइफ़टाइम फ्री डेटा, और HIPAA/GDPR सिक्योरिटी।
+- **बनाए गए सभी PC ऐप फ़ीचर्स:**
+  - **5–8 MP Camera OCR** (`Tesseract v5.5.3` + `pytesseract`) और **फोटो इतिहास** (`data/ocr_history.json` + थंबनेल्स + `सेव` ON/OFF टॉगल)
+  - **Travel Tools:** World Clock, Currency Converter (14 करेंसी, ऑफलाइन + `↻ अपडेट`), Unit Conversion (5 श्रेणियाँ)
+  - **English Login / Register** (Username, Email, Primary Mobile + 2 Alternate Mobiles के वैलिडेशन सहित) और **2-Step Language Setup** (`0` प्री-इंस्टॉल भाषाएँ)
+  - **ऐप नाम:** `Neo Translator` (और लॉगिन स्क्रीन से `[H]`/`[L]` बटन हटाए गए)
+  - **Python 3.12.10 `.venv`**, ऑफलाइन AI मॉडल्स (`Whisper small`, `NLLB-200 INT8`), और `cli.py` क्लीनअप (`[i]` install + `[transformers]` चेतावनियाँ हटाना)
+- **`Registration_Module` नोट:** `F:\Kaam\Project\Registration_Module` (`vyomweb`) वाला लाइसेंस मॉड्यूल अभी अलग से रखा है, उसे अभी `Neo_Translator` में इंटीग्रेट नहीं किया गया है।
+- **फ़ोल्डर रीनेम व GitHub क्लीनअप:** जो पुरानी दिक्कतें थीं (`Language` → `Neo_Translator`, `.venv` पाथ, पुराना `Language` फ़ोल्डर, नया GitHub रिपो, और `gh` CLI), वे सभी अब **ठीक हो चुकी हैं**।
 
-### अभी की पूरी स्थिति
-1. **यूज़र सेटअप व भाषाएँ:**
-   - आपके द्वारा **Step 1 (`hi` — हिन्दी)** और **Step 2 (`en` — अंग्रेज़ी)** सफलतापूर्वक इंस्टॉल हो चुकी हैं (`models/piper/` में अब केवल यही 2 भाषाएँ हैं, कोई अन्य प्री-इंस्टॉल पैक नहीं है)।
-2. **ऑफलाइन कैमरा OCR सेटअप पूरा (`tesseract v5.5.6`):**
-   - बिना एडमिन परमिशन के `C:\Users\Admin\AppData\Local\Programs\Tesseract-OCR\tesseract.exe` (`tesseract v5.5.6.20261219`) इंस्टॉल हो गया है।
-   - सभी **14 भाषाओं** के `tessdata_fast` डेटा पैक्स (`osd`, `eng`, `hin`, `ben`, `mar`, `tel`, `tam`, `guj`, `urd`, `kan`, `ori`, `mal`, `pan`, `asm`, `spa`) डाउनलोड कर दिए गए हैं।
-   - [test_ocr.py](file:///f:/kaam/Project/Neo_Translator/tests/test_ocr.py) (`available= True`, `backend= tesseract`) और लाइव इमेज टेस्ट (`'HOTEL EXIT 100,'` → `122.8 ms`) **PASS** हुए हैं।
-3. **लाइव बैकग्राउंड सर्वर चालू और सत्यापित:**
-   - `http://127.0.0.1:8000` पर सर्वर चालू है: `READY= True`, `LANGS= ['hi', 'en']`, `OCR= tesseract True` (`ऑफलाइन OCR तैयार है (tesseract)।`)। *(भविष्य में अलग से चलाने के लिए सीधे [start_app.bat](file:///f:/kaam/Project/Neo_Translator/start_app.bat) पर डबल-क्लिक करें।)*
-4. **रिकॉर्ड अपडेट:** [HANDOFF.md](file:///f:/kaam/Project/Neo_Translator/HANDOFF.md) में यह नया लैपटॉप OCR सेटअप और अगले कदम जोड़ दिए गए हैं।
+✅ **अब आप पुरानी चैट `हिंदी में प्रोजेक्ट चर्चा` को बेझिझक डिलीट कर सकते हैं!**
 
----
+*(अगर चाहें तो मैं इस नई आर्काइव फ़ाइल `.chat-history/hindi_project_discussion_4a0db59b.md` को GitHub पर भी पुश कर दूँ ताकि दूसरे PC पर भी उपलब्ध रहे।)*
 
-अब ब्राउज़र में `http://127.0.0.1:8000` को **Refresh (`F5`)** करके **`कैमरा`** टैब (`5–8 MP` कैमरा या `🖼️ फोटो` अपलोड) और **फोटो इतिहास** टेस्ट कर लें — और बताइए, आगे हम किस नए फ़ीचर, बदलाव, या GitHub सिंक पर काम करें?
+### User (2026-12-31 18:04:07)
+इस नई आर्काइव फ़ाइल .chat-history/hindi_project_discussion_4a0db59b.md को GitHub पर भी पुश कर dijiye ताकि दूसरे PC पर भी उपलब्ध रहे।
+
+### Antigravity (2026-12-31 18:04:15)
+पुश हो गया! ✅
+
+- **फ़ाइल:** [hindi_project_discussion_4a0db59b.md](file:///f:/Kaam/Project/Neo_Translator/.chat-history/hindi_project_discussion_4a0db59b.md) (`748` लाइनें, सभी 54 संदेश)
+- **कमिट:** `2e06997` — `docs: archive full Hindi project discussion chat history`
+- **GitHub:** `Solinfi21/Neo_Translator` (`main` → `origin/main` पूरी तरह सिंक्ड)
+
+अब आप पुरानी चैट **`हिंदी में प्रोजेक्ट चर्चा`** को आराम से डिलीट कर सकते हैं। जब भी आगे **`Neo Translator`** PC ऐप (`app/` + `static/`) में कोई नया फ़ीचर या बदलाव करना हो, बताइए!
 
 ---
