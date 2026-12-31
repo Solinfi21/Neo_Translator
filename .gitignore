@@ -1,0 +1,40 @@
+.venv/
+.cache/
+models/
+__pycache__/
+*.pyc
+*.wav
+*.log
+tmp/
+
+# --- Added by Git_Share Sync ---
+build/
+dist/
+dist-ssr/
+*.apk
+*.aab
+*.exe
+*.zip
+**/.gradle/
+**/build/
+**/local.properties
+node_modules/
+~$*
+.env
+.env.*
+!.env.example
+Master Key.txt
+*.keystore
+*.jks
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Runtime caches & local OCR photo history
+logs/
+data/currency_rates.json
+data/ocr_history.json
+data/ocr_history_thumbs/
+data/accounts.json
+data/session.json

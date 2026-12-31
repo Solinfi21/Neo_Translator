@@ -1,0 +1,9 @@
+{
+  "appName": "Translator",
+  "packageId": "com.vyomweb.offline_translator",
+  "versionName": "1.0.0",
+  "versionCode": 9,
+  "orientation": "portrait",
+  "fullscreen": false,
+  "pullToRefresh": true
+}

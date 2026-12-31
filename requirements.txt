@@ -1,0 +1,14 @@
+faster-whisper>=1.2.0
+ctranslate2>=4.9.0
+piper-tts>=1.9.0
+sounddevice>=0.5.0
+numpy>=2.0.0
+transformers>=4.50.0
+sentencepiece>=0.2.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+psutil>=6.0.0
+huggingface-hub>=0.28.0
+pillow>=11.0.0
+pytesseract>=0.3.13
+# Requires local Tesseract OCR binary (Windows: choco install tesseract) + language packs (.traineddata)

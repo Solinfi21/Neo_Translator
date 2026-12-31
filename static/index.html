@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo Translator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="workspace">
+    <!-- Realistic Pocket Handheld Device Frame -->
+    <div class="device-shell" role="region" aria-label="Neo Translator Handheld Simulator">
+      <div class="device-top-bezel">
+        <div class="mic-pinhole" title="Directional Mic 1"></div>
+        <div class="earpiece-grille"></div>
+        <div class="status-led" id="statusLed" title="Device Ready"></div>
+      </div>
+
+      <!-- 3.5-4.3" IPS Touch Screen Area -->
+      <div class="ips-screen">
+        <!-- Top Status Bar -->
+        <header class="screen-statusbar">
+          <div class="pill offline-pill">
+            <span class="dot"></span>
+            <span>100% OFFLINE</span>
+          </div>
+          <div class="statusbar-actions">
+            <select id="speedSelect" class="speed-select" aria-label="Voice Speed" title="अनुवाद की आवाज़ की गति">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="1.75">1.75x</option>
+              <option value="2">2.0x</option>
+            </select>
+            <button type="button" class="audio-toggle-btn active" id="autoPlayBtn" title="Auto-Play Audio On/Off">🔊</button>
+            <button type="button" class="settings-btn" id="settingsBtn" title="Settings">⚙️</button>
+          </div>
+        </header>
+
+        <!-- Active Language Pair Bar -->
+        <div class="lang-selector-bar">
+          <select id="langASelect" aria-label="Language A"></select>
+          <button type="button" id="swapLangsBtn" class="swap-btn" title="भाषाएँ बदलें (Swap)">⇄</button>
+          <select id="langBSelect" aria-label="Language B"></select>
+        </div>
+
+        <!-- Screen Tabs -->
+        <nav class="screen-tabs">
+          <button class="tab-btn active" data-tab="chat">अनुवाद</button>
+          <button class="tab-btn" data-tab="phrases">वाक्य</button>
+          <button class="tab-btn" data-tab="camera">कैमरा</button>
+          <button class="tab-btn" data-tab="tools">टूल्स</button>
+        </nav>
+
+        <!-- Tab 1: Conversation View -->
+        <main class="tab-panel active" id="tab-chat">
+          <div class="chat-feed" id="chatFeed">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">🎙️</div>
+              <p><strong>बोलने के लिए बायाँ बटन, या ऑटो बातचीत के लिए Listen दबाएँ</strong></p>
+              <p class="sub">कीबोर्ड: <code>[H]</code> बोलें • <code>[L]</code> Listen ON/OFF • <code>⚙️</code> से भाषा जोड़ें</p>
+            </div>
+          </div>
+
+          <!-- Quick Text Test Bar -->
+          <form class="text-input-bar" id="textForm">
+            <select id="textDirection" aria-label="Translation Direction">
+              <option value="a_to_b">HI → EN</option>
+              <option value="b_to_a">EN → HI</option>
+            </select>
+            <input
+              type="text"
+              id="textInput"
+              placeholder="टेक्स्ट लिखकर टेस्ट करें..."
+              autocomplete="off"
+            />
+            <button type="submit" id="sendTextBtn" title="Translate Text">अनुवाद</button>
+          </form>
+        </main>
+
+        <!-- Tab 2: Tourism Quick Phrasebook -->
+        <section class="tab-panel" id="tab-phrases">
+          <div class="phrase-categories" id="phraseCategories"></div>
+          <div class="phrase-list" id="phraseList"></div>
+        </section>
+
+        <!-- Tab 3: 5-8 MP Camera OCR & Translate -->
+        <section class="tab-panel" id="tab-camera">
+          <div class="ocr-toolbar">
+            <select id="ocrDirection" class="ocr-select" aria-label="OCR Language Direction">
+              <option value="a_to_b">HI → EN</option>
+              <option value="b_to_a">EN → HI</option>
+            </select>
+            <select id="cameraProfileSelect" class="ocr-select" aria-label="Camera Resolution Profile" title="हार्डवेयर कैमरा प्रोफ़ाइल (5–8 MP)">
+              <option value="5mp">5 MP</option>
+              <option value="8mp" selected>8 MP</option>
+            </select>
+          </div>
+
+          <div class="ocr-viewport" id="ocrViewport">
+            <video id="cameraVideo" class="ocr-media hidden" autoplay playsinline muted></video>
+            <img id="ocrPreviewImg" class="ocr-media hidden" alt="Captured OCR Preview" />
+            <div class="ocr-placeholder" id="ocrPlaceholder">
+              <div class="empty-icon">📷</div>
+              <p><strong>5–8 MP कैमरा OCR</strong></p>
+              <p class="sub">मेन्यू, साइनबोर्ड या डॉक्यूमेंट स्कैन करें</p>
+            </div>
+            <div class="ocr-scan-frame hidden" id="ocrScanFrame"></div>
+            <canvas id="ocrCanvas" hidden></canvas>
+          </div>
+
+          <div class="ocr-actions">
+            <button type="button" class="ocr-btn" id="toggleCameraBtn">📷 कैमरा</button>
+            <button type="button" class="ocr-btn primary" id="captureOcrBtn" disabled>📸 स्कैन</button>
+            <label class="ocr-btn upload-label" for="ocrFileInput">🖼️ फोटो</label>
+            <input type="file" id="ocrFileInput" accept="image/*" hidden />
+          </div>
+
+          <div class="ocr-status-line" id="ocrStatusLine">OCR स्थिति जाँची जा रही है...</div>
+
+          <div class="ocr-result-card hidden" id="ocrResultCard">
+            <div class="ocr-result-meta" id="ocrResultMeta"></div>
+            <div class="ocr-result-src" id="ocrResultSrc"></div>
+            <div class="ocr-result-tgt" id="ocrResultTgt"></div>
+            <button type="button" class="play-btn" id="ocrPlayBtn">🔊 सुनें</button>
+          </div>
+
+          <div class="ocr-history-section">
+            <div class="ocr-history-header">
+              <span class="ocr-history-title">फोटो इतिहास</span>
+              <div class="ocr-history-controls">
+                <label class="history-toggle" title="इतिहास सेव रखें या प्राइवेट मोड में बंद करें">
+                  <input type="checkbox" id="saveHistoryToggle" checked />
+                  <span>सेव</span>
+                </label>
+                <button type="button" class="tool-mini-btn danger-mini" id="clearOcrHistoryBtn" title="सारा इतिहास साफ़ करें">साफ़</button>
+              </div>
+            </div>
+            <div class="ocr-history-list" id="ocrHistoryList"></div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Travel Utilities (World Clock / Currency / Units) -->
+        <section class="tab-panel" id="tab-tools">
+          <div class="tools-subtabs">
+            <button type="button" class="tools-subtab active" data-tool="clock">🌍 घड़ी</button>
+            <button type="button" class="tools-subtab" data-tool="currency">💱 करेंसी</button>
+            <button type="button" class="tools-subtab" data-tool="units">📏 यूनिट</button>
+          </div>
+
+          <!-- Sub-panel 1: World Clock -->
+          <div class="tool-pane active" id="tool-clock">
+            <div class="tool-add-row">
+              <select id="clockCitySelect" class="ocr-select" aria-label="Add World Clock City"></select>
+              <button type="button" class="ocr-btn primary" id="addClockCityBtn">+ जोड़ें</button>
+            </div>
+            <div class="clock-list" id="clockList"></div>
+          </div>
+
+          <!-- Sub-panel 2: Currency Converter -->
+          <div class="tool-pane" id="tool-currency">
+            <div class="tool-card">
+              <label class="tool-label" for="currencyAmount">राशि (Amount)</label>
+              <input type="number" id="currencyAmount" class="tool-input" value="100" min="0" step="any" />
+
+              <div class="tool-pair-row">
+                <select id="currencyFrom" class="ocr-select" aria-label="From Currency"></select>
+                <button type="button" id="swapCurrencyBtn" class="swap-btn" title="Swap">⇄</button>
+                <select id="currencyTo" class="ocr-select" aria-label="To Currency"></select>
+              </div>
+
+              <div class="tool-result-box" id="currencyResult">—</div>
+
+              <div class="tool-meta-row">
+                <span id="currencyUpdated" class="tool-meta-text">ऑफलाइन डिफ़ॉल्ट रेट</span>
+                <button type="button" id="refreshRatesBtn" class="tool-mini-btn" title="इंटरनेट होने पर ताज़ा रेट लाएँ">↻ अपडेट</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel 3: Unit Conversion -->
+          <div class="tool-pane" id="tool-units">
+            <div class="tool-card">
+              <label class="tool-label" for="unitCategory">श्रेणी (Category)</label>
+              <select id="unitCategory" class="ocr-select" aria-label="Unit Category">
+                <option value="length">लंबाई (Length)</option>
+                <option value="weight">वज़न (Weight)</option>
+                <option value="temp">तापमान (Temperature)</option>
+                <option value="volume">मात्रा (Volume)</option>
+                <option value="speed">गति (Speed)</option>
+              </select>
+
+              <label class="tool-label" for="unitValue">मान (Value)</label>
+              <input type="number" id="unitValue" class="tool-input" value="1" step="any" />
+
+              <div class="tool-pair-row">
+                <select id="unitFrom" class="ocr-select" aria-label="From Unit"></select>
+                <button type="button" id="swapUnitBtn" class="swap-btn" title="Swap">⇄</button>
+                <select id="unitTo" class="ocr-select" aria-label="To Unit"></select>
+              </div>
+
+              <div class="tool-result-box" id="unitResult">—</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Listening Overlay -->
+        <div class="listening-banner hidden" id="listeningBanner">
+          <span class="pulse-ring"></span>
+          <span id="listeningLabel">सुन रहा हूँ... बोलने के बाद छोड़ें</span>
+        </div>
+
+        <!-- Settings Overlay -->
+        <div class="settings-overlay hidden" id="settingsOverlay" role="dialog" aria-label="Settings">
+          <div class="settings-header">
+            <h2>⚙️ Settings</h2>
+            <button type="button" class="close-settings-btn" id="closeSettingsBtn">✕</button>
+          </div>
+          <div class="settings-body">
+            <div class="account-strip" id="accountStrip">
+              <div class="account-info">
+                <strong id="accountUserName">User</strong>
+                <span id="accountUserHandle">offline</span>
+              </div>
+              <button type="button" class="tool-mini-btn danger-mini" id="logoutBtn">Logout</button>
+            </div>
+
+            <h3 class="settings-section-title">Voice (आवाज़)</h3>
+            <div class="voice-settings-list" id="voiceSettingsList"></div>
+
+            <div class="core-langs-note" id="coreLangsNote">
+              सभी भाषाएँ ज़रूरत के अनुसार इंस्टॉल या अनइंस्टॉल की जा सकती हैं।
+            </div>
+
+            <h3 class="settings-section-title">Add</h3>
+            <div class="lang-pack-list" id="addLanguageList"></div>
+          </div>
+        </div>
+
+        <!-- In-App Confirmation Modal -->
+        <div class="confirm-backdrop hidden" id="confirmModal" role="alertdialog" aria-modal="true">
+          <div class="confirm-box">
+            <p class="confirm-message" id="confirmMessage"></p>
+            <div class="confirm-actions">
+              <button type="button" class="confirm-cancel" id="confirmCancelBtn">नहीं</button>
+              <button type="button" class="confirm-ok" id="confirmOkBtn">हाँ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Default English Auth Screen (Login + Registration) -->
+        <div class="auth-overlay" id="authOverlay" role="dialog" aria-label="Sign In">
+          <div class="auth-card">
+            <div class="auth-brand">
+              <div class="auth-logo">🌐</div>
+              <h2>Neo Translator</h2>
+              <p id="authSubtitle">Sign in to continue</p>
+            </div>
+
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab-btn active" id="authTabLogin">Sign In</button>
+              <button type="button" class="auth-tab-btn" id="authTabRegister">Register</button>
+            </div>
+
+            <div class="auth-message hidden" id="authMessage"></div>
+
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm">
+              <label class="auth-label" for="loginUsername">Username / Email / Mobile</label>
+              <input type="text" id="loginUsername" class="auth-input" placeholder="Enter username" autocomplete="username" required />
+
+              <label class="auth-label" for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" class="auth-input" placeholder="Enter password" autocomplete="current-password" required />
+
+              <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">Sign In</button>
+              <button type="button" class="auth-link-btn" id="goToRegisterBtn">New user? Create an account (Register)</button>
+            </form>
+
+            <!-- Registration Form -->
+            <form class="auth-form hidden" id="registerForm" novalidate>
+              <label class="auth-label" for="regFullName">Full Name *</label>
+              <input type="text" id="regFullName" class="auth-input" placeholder="Enter your full name" required />
+
+              <label class="auth-label" for="regUsername">Username *</label>
+              <input type="text" id="regUsername" class="auth-input" placeholder="e.g. rahul_sharma (3-24 chars)" autocomplete="username" required />
+
+              <label class="auth-label" for="regEmail">Email ID *</label>
+              <input type="email" id="regEmail" class="auth-input" placeholder="e.g. name@example.com" autocomplete="email" required />
+
+              <label class="auth-label" for="regMobile">Mobile Number (10 digits) *</label>
+              <input type="tel" id="regMobile" class="auth-input" placeholder="10-digit primary mobile" maxlength="10" inputmode="numeric" required />
+
+              <label class="auth-label" for="regAltMobile1">Alternate Mobile 1 (Optional)</label>
+              <input type="tel" id="regAltMobile1" class="auth-input" placeholder="10-digit emergency number 1" maxlength="10" inputmode="numeric" />
+
+              <label class="auth-label" for="regAltMobile2">Alternate Mobile 2 (Optional)</label>
+              <input type="tel" id="regAltMobile2" class="auth-input" placeholder="10-digit emergency number 2" maxlength="10" inputmode="numeric" />
+
+              <label class="auth-label" for="regPassword">Password (min 6 chars) *</label>
+              <input type="password" id="regPassword" class="auth-input" placeholder="Minimum 6 characters" autocomplete="new-password" required />
+
+              <label class="auth-label" for="regConfirmPassword">Confirm Password *</label>
+              <input type="password" id="regConfirmPassword" class="auth-input" placeholder="Re-enter password" autocomplete="new-password" required />
+
+              <button type="submit" class="auth-submit-btn" id="registerSubmitBtn">Create Account</button>
+              <button type="button" class="auth-link-btn" id="goToLoginBtn">Already registered? Sign In</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 2-Step Language Setup Wizard (after first login) -->
+        <div class="auth-overlay hidden" id="setupWizardOverlay" role="dialog" aria-label="Language Setup">
+          <div class="wizard-card">
+            <div class="wizard-header">
+              <span class="wizard-step-badge" id="wizardStepBadge">Step 1 of 2</span>
+              <button type="button" class="tool-mini-btn danger-mini" id="wizardLogoutBtn">Logout</button>
+            </div>
+            <h2 class="wizard-title" id="wizardTitle">Choose Your Default Language</h2>
+            <p class="wizard-desc" id="wizardDesc">Select the language you know best. It will be installed for offline use.</p>
+            <div class="auth-message hidden" id="wizardMessage"></div>
+            <div class="wizard-lang-list" id="wizardLangList"></div>
+            <button type="button" class="auth-submit-btn" id="wizardContinueBtn" disabled>Install &amp; Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Push-to-Talk & Continuous Listen Controls (hidden on Login/Setup) -->
+      <div class="hardware-controls hidden" id="hardwareControls">
+        <button class="ptt-btn ptt-hi" id="pttA" type="button">
+          <span class="ptt-badge">H</span>
+          <span class="ptt-title" id="pttATitle">हिन्दी बोलें</span>
+          <span class="ptt-sub" id="pttASub">Hold → English</span>
+        </button>
+
+        <button class="ptt-btn ptt-listen" id="listenBtn" type="button" title="लगातार सुनकर ऑटो-अनुवाद (ON/OFF)">
+          <span class="ptt-badge">L</span>
+          <span class="mic-icon" id="listenIcon">🎧</span>
+          <span class="ptt-title" id="listenTitle">Listen</span>
+          <span class="ptt-sub" id="listenSub">Auto (हिन्दी ⇄ English)</span>
+        </button>
+      </div>
+
+      <div class="device-bottom-bezel">
+        <div class="speaker-grille" id="speakerGrille">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" hidden></audio>
+  <script src="/static/app.js"></script>
+
+<!-- KEYGEN-INSTALLER:DONE -->
+  <!-- ════ KEYGEN LICENSE LOCK — Neo Translator ════ -->
+  <div id="neoLicLock" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif;">
+    <div style="background:rgba(30,27,75,0.9);border:1px solid rgba(99,102,241,0.3);border-radius:24px;box-shadow:0 25px 60px rgba(0,0,0,0.6);width:100%;max-width:420px;padding:36px 32px;text-align:center;">
+      <div style="width:64px;height:64px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;box-shadow:0 8px 24px rgba(99,102,241,0.4);">&#128273;</div>
+      <h2 id="neoLicTitle" style="font-size:1.4rem;font-weight:800;color:#fff;margin:0 0 6px;">Trial Expired</h2>
+      <p id="neoLicSub" style="font-size:0.85rem;color:#94a3b8;margin:0 0 20px;">Enter your Activation Key to continue</p>
+      <div style="background:rgba(15,23,42,0.8);border:1px solid rgba(99,102,241,0.25);border-radius:12px;padding:14px;margin-bottom:20px;text-align:left;">
+        <p style="font-size:0.72rem;color:#64748b;margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;">Your Device ID (Send to Admin)</p>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="neoDevId" style="font-family:monospace;font-size:1rem;font-weight:800;color:#818cf8;letter-spacing:.1em;flex:1;"></span>
+          <button onclick="neoCopyDev()" style="background:#1e1b4b;border:1px solid #3730a3;color:#a5b4fc;border-radius:8px;padding:4px 10px;font-size:.75rem;cursor:pointer;font-weight:600;">&#128203;</button>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;text-align:left;">
+        <label style="display:block;font-size:.78rem;font-weight:700;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">Activation Key</label>
+        <input id="neoKeyIn" type="text" placeholder="ACT-XXXX-YYYY-ZZZZ" oninput="this.value=this.value.toUpperCase()"
+          style="width:100%;box-sizing:border-box;background:#0f172a;border:2px solid #334155;border-radius:12px;padding:12px 14px;font-family:monospace;font-size:1rem;font-weight:700;color:#818cf8;letter-spacing:.1em;outline:none;"
+          onkeydown="if(event.key==='Enter')neoActivate()"/>
+        <div id="neoKeyErr" style="display:none;color:#f87171;font-size:.78rem;margin-top:6px;font-weight:600;">&#10060; Invalid key. Please check and try again.</div>
+      </div>
+      <button onclick="neoActivate()" style="width:100%;padding:14px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:800;font-size:.95rem;border:none;border-radius:12px;cursor:pointer;box-shadow:0 4px 20px rgba(99,102,241,0.4);margin-bottom:12px;">&#128275; Activate App</button>
+      <button onclick="KeygenCore.openWhatsAppForLicense()" style="width:100%;padding:11px;background:rgba(34,197,94,.15);color:#4ade80;font-weight:700;font-size:.85rem;border:1px solid rgba(34,197,94,.3);border-radius:12px;cursor:pointer;">&#128172; WhatsApp pe key mangayen</button>
+      <p style="font-size:.72rem;color:#475569;margin-top:14px;">Support: <a href="tel:+919826299324" style="color:#818cf8;">+919826299324</a></p>
+    </div>
+  </div>
+
+  <script src="/static/keygen-core.js"></script>
+  <script>
+    (function neoInitLicense(){
+      var lic = KeygenCore.getLicenseInfo();
+      var lock = document.getElementById('neoLicLock');
+      document.getElementById('neoDevId').textContent = lic.deviceId;
+      function neoRender(cur){
+        if (cur.isActivated) {
+          lock.style.display='none';
+          var t=document.getElementById('neoTrial'); if(t) t.style.display='none';
+          return;
+        }
+        if (cur.isTrialActive) {
+          lock.style.display='none';
+          if (!document.getElementById('neoTrial')) {
+            var b=document.createElement('div');
+            b.id='neoTrial';
+            b.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#78350f,#92400e);color:#fef3c7;padding:9px 16px;display:flex;align-items:center;gap:12px;font-size:.82rem;font-weight:600;font-family:system-ui,sans-serif;';
+            b.innerHTML='<span style="flex:1">&#9203; Trial: <strong>'+cur.daysRemaining+' days left</strong> (until '+cur.trialEndDate+') &nbsp;&#183;&nbsp; Device: <span style="font-family:monospace">'+cur.deviceId+'</span></span>'
+              +'<button onclick="document.getElementById(\'neoLicLock\').style.display=\'flex\';document.getElementById(\'neoTrial\').style.display=\'none\';" style="background:#f59e0b;color:#78350f;border:none;border-radius:8px;padding:5px 12px;font-weight:800;cursor:pointer;font-size:.78rem;">&#128273; Enter Key</button>'
+              +'<button onclick="this.parentElement.style.display=\'none\';" style="background:rgba(255,255,255,.1);color:#fef3c7;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;">&#10005;</button>';
+            document.body.appendChild(b);
+          }
+          return;
+        }
+        var t=document.getElementById('neoTrial'); if(t) t.style.display='none';
+        document.getElementById('neoLicTitle').textContent = cur.isClockTampered ? '⚠️ Clock Tampering Detected' : 'Trial Expired';
+        document.getElementById('neoLicSub').textContent   = cur.isClockTampered ? 'System clock was rolled back. App is blocked.' : 'Your '+KeygenCore.TRIAL_DAYS+'-day trial ended on '+cur.trialEndDate+'.';
+        lock.style.display='flex';
+      }
+      neoRender(lic);
+      if (typeof KeygenCore.checkCentralActivation === 'function') {
+        KeygenCore.checkCentralActivation().then(function(changed) {
+          if (changed) neoRender(KeygenCore.getLicenseInfo());
+        });
+      }
+    })();
+    function neoActivate(){
+      var k=document.getElementById('neoKeyIn').value.trim();
+      var e=document.getElementById('neoKeyErr');
+      e.style.display='none';
+      if(!k||k.length<10){e.style.display='block';e.textContent='Please enter your Activation Key.';return;}
+      var r=KeygenCore.activateApp(k);
+      if(r.success){
+        document.getElementById('neoLicLock').style.display='none';
+        var t=document.getElementById('neoTrial'); if(t) t.style.display='none';
+        var toast=document.createElement('div');
+        toast.style.cssText='position:fixed;top:20px;right:20px;z-index:99999;background:#065f46;color:#d1fae5;padding:14px 20px;border-radius:12px;font-family:system-ui,sans-serif;font-weight:700;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+        toast.textContent='🎉 App Activated! Lifetime Unlimited access.';
+        document.body.appendChild(toast); setTimeout(function(){toast.remove();},4000);
+      } else {
+        e.style.display='block'; e.textContent='❌ '+r.error;
+        var inp=document.getElementById('neoKeyIn'); inp.style.borderColor='#ef4444'; setTimeout(function(){inp.style.borderColor='#334155';},2000);
+      }
+    }
+    function neoCopyDev(){
+      var id=document.getElementById('neoDevId').textContent;
+      navigator.clipboard.writeText(id);
+      event.target.textContent='✓'; setTimeout(function(){event.target.textContent='📋';},1500);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "greet_hello",
+    "category": "Greetings",
+    "hi": "नमस्ते, क्या आप मेरी मदद कर सकते हैं?",
+    "en": "Hello, can you please help me?",
+    "es": "Hola, ¿puede ayudarme por favor?"
+  },
+  {
+    "id": "greet_thanks",
+    "category": "Greetings",
+    "hi": "बहुत बहुत धन्यवाद।",
+    "en": "Thank you very much.",
+    "es": "Muchas gracias."
+  },
+  {
+    "id": "greet_no_understand",
+    "category": "Greetings",
+    "hi": "मुझे समझ नहीं आया, कृपया धीरे बोलिए।",
+    "en": "I do not understand, please speak more slowly.",
+    "es": "No entiendo, por favor hable más despacio."
+  },
+  {
+    "id": "dir_hotel",
+    "category": "Directions",
+    "hi": "मेरा होटल कहाँ है?",
+    "en": "Where is my hotel?",
+    "es": "¿Dónde está mi hotel?"
+  },
+  {
+    "id": "dir_station",
+    "category": "Transport",
+    "hi": "सबसे पास का रेलवे स्टेशन कहाँ है?",
+    "en": "Where is the nearest train station?",
+    "es": "¿Dónde está la estación de tren más cercana?"
+  },
+  {
+    "id": "dir_airport",
+    "category": "Transport",
+    "hi": "हवाई अड्डा जाने में कितना समय लगेगा?",
+    "en": "How long does it take to get to the airport?",
+    "es": "¿Cuánto tiempo se tarda en llegar al aeropuerto?"
+  },
+  {
+    "id": "dir_toilet",
+    "category": "Directions",
+    "hi": "यहाँ शौचालय कहाँ है?",
+    "en": "Where is the bathroom?",
+    "es": "¿Dónde está el baño?"
+  },
+  {
+    "id": "shop_price",
+    "category": "Shopping",
+    "hi": "इसकी कीमत कितनी है?",
+    "en": "How much does this cost?",
+    "es": "¿Cuánto cuesta esto?"
+  },
+  {
+    "id": "shop_discount",
+    "category": "Shopping",
+    "hi": "क्या आप थोड़ा कम कीमत लगा सकते हैं?",
+    "en": "Can you give me a discount?",
+    "es": "¿Puede hacerme un descuento?"
+  },
+  {
+    "id": "food_veg",
+    "category": "Food",
+    "hi": "मैं केवल शाकाहारी खाना खाता हूँ।",
+    "en": "I only eat vegetarian food.",
+    "es": "Solo como comida vegetariana."
+  },
+  {
+    "id": "food_spicy",
+    "category": "Food",
+    "hi": "कृपया खाना ज़्यादा तीखा मत बनाइए।",
+    "en": "Please do not make the food too spicy.",
+    "es": "Por favor, que no sea muy picante."
+  },
+  {
+    "id": "food_water",
+    "category": "Food",
+    "hi": "कृपया एक बोतल पीने का पानी दीजिए।",
+    "en": "Please give me a bottle of water.",
+    "es": "Por favor, deme una botella de agua."
+  },
+  {
+    "id": "food_bill",
+    "category": "Food",
+    "hi": "कृपया बिल ले आइए।",
+    "en": "The bill, please.",
+    "es": "La cuenta, por favor."
+  },
+  {
+    "id": "hotel_checkin",
+    "category": "Hotel",
+    "hi": "मेरे नाम से एक कमरा बुक है।",
+    "en": "I have a room booked under my name.",
+    "es": "Tengo una habitación reservada a mi nombre."
+  },
+  {
+    "id": "hotel_wifi",
+    "category": "Hotel",
+    "hi": "यहाँ वाई-फाई का पासवर्ड क्या है?",
+    "en": "What is the wifi password?",
+    "es": "¿Cuál es la contraseña del wifi?"
+  },
+  {
+    "id": "emerg_doctor",
+    "category": "Emergency",
+    "hi": "मुझे तुरंत डॉक्टर की मदद चाहिए।",
+    "en": "I need a doctor immediately.",
+    "es": "Necesito un médico de inmediato."
+  },
+  {
+    "id": "emerg_police",
+    "category": "Emergency",
+    "hi": "कृपया पुलिस को बुलाइए।",
+    "en": "Please call the police.",
+    "es": "Por favor, llame a la policía."
+  },
+  {
+    "id": "emerg_lost",
+    "category": "Emergency",
+    "hi": "मेरा पासपोर्ट और बैग खो गया है।",
+    "en": "I have lost my passport and my bag.",
+    "es": "He perdido mi pasaporte y mi bolso."
+  }
+]
