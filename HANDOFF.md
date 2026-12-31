@@ -1,13 +1,13 @@
 # Neo Translator — Session Handoff
 
-- **Last Updated:** 2026-12-31 23:12
+- **Last Updated:** 2026-12-31 23:20
 - **Machine:** Windows PC
 - **Workspace Folder:** `F:\Kaam\Project\Neo_Translator` (renamed from `Language`)
-- **GitHub Status:** Both `Solinfi21/Neo_Translator` and old `Solinfi21/Language` are **not present / deleted** on GitHub. Ready for a clean fresh repo setup (`Solinfi21/Neo_Translator`).
+- **GitHub Status:** Fresh clean repository **`Solinfi21/Neo_Translator`** is live and synced (`main` tracks `origin/main`, root commit `33b4b28`).
 
 ## Current Goal
-1. Reset local `.git` and push a completely clean fresh `Solinfi21/Neo_Translator` repository (code + handoff + chat history) to GitHub for smooth two-PC sync.
-2. Continue finalizing all product features in the **PC Desktop App (`FastAPI + Web UI`)** before porting updates to `mobile_app/` (Android Flutter).
+1. Continue finalizing all product features in the **PC Desktop App (`FastAPI + Web UI`)** before porting updates to `mobile_app/` (Android Flutter).
+2. Keep `Solinfi21/Neo_Translator` synced for smooth two-PC work.
 
 ## All Key Decisions From Previous Chat
 - **Talk in Hindi** with the user.
@@ -47,7 +47,6 @@
 - `.venv/`, `models/`, `data/accounts.json`, `data/session.json`, `data/currency_rates.json`, `data/ocr_history.json`, `data/ocr_history_thumbs/`, `.env`, `Master Key.txt`, `*.apk`, `*.zip`.
 
 ## Next Steps (Start Here in New Chat)
-1. Confirm `F:\Kaam\Project\Neo_Translator` is open as the active workspace.
-2. Remove old `.git` if needed (or re-init cleanly), create fresh GitHub repo `Solinfi21/Neo_Translator`, commit & push clean code + `HANDOFF.md` + `.chat-history/`.
-3. Optional: recreate `.venv` if `pip.exe` wrappers still reference the old `Language` path (`start_app.bat` already works via relative `.venv\Scripts\python.exe`).
-4. Continue adding/refining remaining **PC app** features; port to `mobile_app/` only after PC app is finalized.
+1. Optional: recreate `.venv` if `pip.exe` wrappers still reference the old `Language` path (`start_app.bat` already works via relative `.venv\Scripts\python.exe`).
+2. Continue adding/refining remaining **PC app** features; port to `mobile_app/` only after PC app is finalized.
+3. On the other PC, clone fresh from `https://github.com/Solinfi21/Neo_Translator.git` (or update remote to the fresh history).
